@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e9">
+  <meta name="description" content="Les séances et le projet de notre ciné-club familial de films documentaires.">
+  <title>Les Lucioles — ciné-club documentaire</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f2e9;
+      --ink: #203b37;
+      --muted: #64736a;
+      --green: #355d4b;
+      --orange: #e88754;
+      --yellow: #f0c967;
+      --line: #ded8c9;
+      --white: #fffdf8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding-block: 25px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark { display: grid; width: 35px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--orange); color: var(--ink); font-size: 19px; }
+    nav { display: flex; gap: 28px; font-size: 13px; font-weight: 650; }
+    nav a { text-decoration: none; }
+    nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+    .hero { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; min-height: 490px; overflow: hidden; border-radius: 8px; background: var(--green); color: var(--white); }
+    .hero-copy { position: relative; z-index: 1; padding: 66px 0 70px 8.5%; }
+    .eyebrow { margin: 0 0 18px; color: var(--yellow); font-size: 11px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 580px; margin: 0; font-family: var(--serif); font-size: clamp(47px, 7vw, 82px); font-weight: 400; letter-spacing: -.055em; line-height: .98; }
+    .hero-copy > p:not(.eyebrow) { max-width: 390px; margin: 24px 0 29px; color: #e0e8de; font-size: 16px; line-height: 1.7; }
+    .button { display: inline-flex; align-items: center; gap: 12px; padding: 13px 17px; border-radius: 3px; background: var(--yellow); color: var(--ink); font-size: 13px; font-weight: 750; text-decoration: none; transition: transform .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); background: #f6d77c; }
+    .hero-art { position: relative; align-self: stretch; min-height: 340px; }
+    .sun { position: absolute; top: 16%; right: 18%; width: min(270px, 70%); aspect-ratio: 1; border-radius: 50%; background: var(--yellow); }
+    .film { position: absolute; top: 27%; right: 25%; width: min(245px, 63%); aspect-ratio: .76; border: 9px solid var(--ink); border-radius: 110px 110px 5px 5px; background: var(--orange); transform: rotate(7deg); box-shadow: 18px 22px 0 rgba(26, 47, 42, .24); }
+    .film::before, .film::after { position: absolute; left: 50%; width: 73%; height: 7px; border-block: 2px dotted var(--ink); content: ""; transform: translateX(-50%); }
+    .film::before { top: 15px; }
+    .film::after { bottom: 15px; }
+    .film-window { position: absolute; inset: 34px 20px; display: grid; place-items: center; overflow: hidden; border-radius: 100px 100px 2px 2px; background: #f2c87b; }
+    .film-window::before { position: absolute; bottom: -34%; width: 130%; height: 65%; border-radius: 50% 50% 0 0; background: var(--green); content: ""; }
+    .film-window::after { position: absolute; top: 18%; left: 46%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--white); content: ""; box-shadow: -42px 45px 0 -12px var(--orange); }
+    .spark { position: absolute; top: 21%; right: 12%; color: var(--white); font-size: 35px; }
+    .spark.two { top: auto; right: 73%; bottom: 19%; color: var(--yellow); font-size: 25px; }
+    .section { padding-block: 86px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .section-kicker { margin: 0 0 10px; color: #a45b39; font-size: 11px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 0; font-family: var(--serif); font-size: clamp(34px, 5vw, 52px); font-weight: 400; letter-spacing: -.045em; }
+    .section-note { max-width: 280px; margin: 0 0 5px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .screenings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .screening { display: flex; min-height: 280px; flex-direction: column; padding: 24px; border: 1px solid var(--line); background: var(--white); }
+    .date { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .date-number { font-family: var(--serif); font-size: 40px; line-height: 1; }
+    .date-month { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .date-day { margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .tag { align-self: flex-start; margin-bottom: 11px; padding: 5px 8px; background: #f6eadb; color: #90543a; font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .screening h3 { margin: 0 0 11px; font-family: var(--serif); font-size: 25px; font-weight: 400; letter-spacing: -.025em; line-height: 1.15; }
+    .screening p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .practical { display: flex; align-items: center; gap: 12px; margin-top: 17px; padding: 15px 18px; border-left: 3px solid var(--orange); background: #eee9dc; color: #4c5f55; font-size: 12px; line-height: 1.5; }
+    .practical strong { color: var(--ink); }
+    .project { display: grid; grid-template-columns: .8fr 1.2fr; gap: 9%; padding: 70px 8%; background: #e9e4d7; }
+    .project h2 { max-width: 320px; }
+    .project-copy { padding-top: 3px; color: #52645a; font-size: 15px; line-height: 1.85; }
+    .project-copy p { margin: 0 0 16px; }
+    .project-copy p:last-child { margin-bottom: 0; }
+    .project-emphasis { color: var(--ink); font-family: var(--serif); font-size: 21px; line-height: 1.5; }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 26px; color: var(--muted); font-size: 11px; }
+    footer a { text-underline-offset: 3px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 560px); }
+      .topbar { padding-block: 19px; }
+      nav { gap: 15px; font-size: 12px; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-copy { padding: 48px 8% 10px; }
+      .hero-art { min-height: 255px; }
+      .sun { top: 3%; right: 21%; width: 190px; }
+      .film { top: 12%; right: 29%; width: 172px; border-width: 7px; }
+      .film-window { inset: 28px 15px; }
+      .film::before { top: 10px; }
+      .film::after { bottom: 10px; }
+      .spark { top: 9%; right: 18%; }
+      .spark.two { right: 70%; bottom: 12%; }
+      .section { padding-block: 63px; }
+      .section-head { display: block; }
+      .section-note { margin-top: 12px; }
+      .screenings { grid-template-columns: 1fr; gap: 10px; }
+      .screening { min-height: auto; padding: 21px; }
+      .date { margin-bottom: 20px; }
+      .project { grid-template-columns: 1fr; gap: 20px; padding: 42px 8%; }
+      footer { align-items: flex-start; flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="#accueil" aria-label="Les Lucioles, accueil"><span class="brand-mark" aria-hidden="true">✳</span><span>Les Lucioles</span></a>
+    <nav aria-label="Navigation principale"><a href="#seances">Les séances</a><a href="#projet">Le projet</a></nav>
+  </header>
+  <main>
+    <section class="hero wrap" id="accueil" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Ciné-club documentaire · en famille</p>
+        <h1 id="hero-title">Des films,<br>des idées,<br>à partager.</h1>
+        <p>Un rendez-vous pour découvrir le cinéma documentaire et faire grandir les conversations, petits et grands réunis.</p>
+        <a class="button" href="#seances">Voir les prochaines séances <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span class="sun"></span><span class="film"><span class="film-window"></span></span><span class="spark">✳</span><span class="spark two">✳</span></div>
+    </section>
+
+    <section class="section wrap" id="seances" aria-labelledby="seances-title">
+      <div class="section-head">
+        <div><p class="section-kicker">À vos agendas</p><h2 id="seances-title">Les prochaines séances</h2></div>
+        <p class="section-note">Trois rendez-vous pour regarder le monde autrement, ensemble.</p>
+      </div>
+      <div class="screenings">
+        <article class="screening">
+          <div class="date"><span class="date-number">16</span><div><div class="date-month">Décembre 2026</div><div class="date-day">Mercredi</div></div></div>
+          <span class="tag">Film documentaire</span>
+          <h3>Res Nullius</h3>
+          <p>Une séance autour de <em>Res Nullius</em>. Présentation du film à compléter avec son synopsis officiel.</p>
+        </article>
+        <article class="screening">
+          <div class="date"><span class="date-number">13</span><div><div class="date-month">Janvier 2027</div><div class="date-day">Mercredi</div></div></div>
+          <span class="tag">Film documentaire</span>
+          <h3>Quand la police tue</h3>
+          <p>Une séance consacrée à <em>Quand la police tue</em>. Présentation à compléter à partir des informations du film.</p>
+        </article>
+        <article class="screening">
+          <div class="date"><span class="date-number">03</span><div><div class="date-month">Février 2027</div><div class="date-day">Mercredi</div></div></div>
+          <span class="tag">Documentaire · école</span>
+          <h3>Un documentaire sur l’école</h3>
+          <p>Une séance autour d’un documentaire consacré à l’école. Titre et présentation à préciser.</p>
+        </article>
+      </div>
+      <div class="practical"><span aria-hidden="true">✳</span><span><strong>Informations pratiques à compléter :</strong> lieu, horaires et modalités d’inscription.</span></div>
+    </section>
+
+    <section class="project wrap" id="projet" aria-labelledby="projet-title">
+      <div><p class="section-kicker">Pourquoi ce ciné-club ?</p><h2 id="projet-title">Le documentaire nous rassemble.</h2></div>
+      <div class="project-copy">
+        <p class="project-emphasis">Un écran, des regards curieux, et le plaisir d’en parler ensemble.</p>
+        <p>Ce ciné-club familial propose des rendez-vous autour de films documentaires. On se retrouve pour découvrir des histoires et des sujets du réel, ouvrir la discussion et écouter les points de vue de chacun.</p>
+        <p>Une invitation à partager le cinéma entre générations, sans avoir besoin d’être spécialiste : la curiosité suffit.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Les Lucioles · Ciné-club documentaire familial</span><a href="#accueil">Retour en haut ↑</a></footer>
+</body>
+</html>
